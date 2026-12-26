@@ -1,0 +1,6 @@
+mkdir src/middlewares
+mkdir src/models
+mkdir src/controllers
+mkdir src/services
+
+touch src/middlewares/errorMiddleware.js
