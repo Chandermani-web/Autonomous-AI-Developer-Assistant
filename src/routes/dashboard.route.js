@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { sessions, messages, archive, overview, getSettings, saveSettings } from "../controllers/history.controller.js";
+const router = Router();
+router.get("/sessions", sessions);
+router.get("/sessions/:sessionId/messages", messages);
+router.patch("/sessions/:sessionId/archive", archive);
+router.get("/overview", overview);
+router.get("/settings", getSettings);
+router.put("/settings", saveSettings);
+export default router;
