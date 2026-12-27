@@ -11,13 +11,6 @@ dotenv.config();
 //     maxRetriesPerRequest: null
 // });
 
-// const connection = new IORedis(process.env.REDIS_URL, {
-//     maxRetriesPerRequest: null,
-//     retryStrategy(times) {
-//         return Math.min(times * 1000, 5000);
-//     }
-// });
-
 let workerSettings = { deleteEnabled: true, concurrency: 2 };
 try { const { rows } = await pool.query(`SELECT value FROM app_settings WHERE key = 'worker' LIMIT 1`); workerSettings = { ...workerSettings, ...(rows[0]?.value || {}) }; } catch {}
 
