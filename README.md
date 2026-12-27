@@ -12,6 +12,12 @@ Astra is a Node.js/Express + LangGraph personal assistant with a React dashboard
 
 You can also run `npm install`, `npm --prefix frontend install`, then `npm run dev`. For a production frontend bundle run `npm run build`; the Express server serves `public/app` after the build. API default port is 3000.
 
+## Access code authentication
+
+Set a strong, private `ACCESS_CODE` value in the server's `.env` file before starting Astra. The login screen asks only for this code. A successful login creates an HttpOnly, SameSite cookie backed by a PostgreSQL `access_sessions` record; access expires after 24 hours, and logging out revokes the session. The API creates the session table automatically; it is also included in `src/database/schema.sql`.
+
+Keep `ACCESS_CODE` secret and do not commit it. Login attempts are rate-limited. In production, serve Astra over HTTPS so the session cookie is marked Secure.
+
 ## Dashboard pages
 
 - **Chat & Process** — streamed agent chat, current session and recent activity.
@@ -28,7 +34,7 @@ You can also run `npm install`, `npm --prefix frontend install`, then `npm run d
 - The report page shows conversation/document database metrics and recent activity events. Detailed tool traces and live queue metrics are not implemented.
 - The settings page does not edit API keys. Keep credentials in `.env`.
 - Document RAG uses Qdrant Cloud for vectors, Hugging Face for embeddings, and PostgreSQL for document metadata. See `RAG_SETUP.md` for configuration and API details. The service creates/updates the required metadata table automatically.
-- Before exposing Astra outside localhost, add authentication, authorization, CSRF protection, stricter CORS, URL/SSRF protections and SQL identifier validation. Do not expose this dashboard publicly as-is.
+- Before exposing Astra outside localhost, also review CSRF protection, stricter CORS, URL/SSRF protections and SQL identifier validation. Do not expose this dashboard publicly without reviewing those protections.
 
 ## Useful commands
 
