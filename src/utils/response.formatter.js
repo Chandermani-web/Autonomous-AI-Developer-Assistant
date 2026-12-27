@@ -11,4 +11,4 @@ const formatResponse = (content) => {
         .trim();
 };
 
-export default formatResponse;
+export default formatResponse; 
