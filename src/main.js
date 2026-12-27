@@ -25,12 +25,10 @@ const oauth2Client = new google.auth.OAuth2(
     process.env.GOOGLE_REDIRECT_URI
 );
 
-// Database connectivity check
 pool.query("SELECT 1")
     .then(() => console.log(`Worker ${process.pid}: ✔️  Connected to PostgreSQL: ` + process.env.PGPORT))
     .catch(err => console.error("PostgreSQL error:", err));
 
-// Redis connection
 redisClient.connect()
     .then(() => console.log(`Worker ${process.pid}: ✔️  Connected to Redis`))
     .catch(err => console.error("Redis connection error:", err));
@@ -49,7 +47,8 @@ app.use(cors({
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
 app.use(morgan("combined"));
-// Routes
+
+
 app.use("/api/chat", chatRouter);
 // app.use("/api/agent", agentRouter);
 app.use("/api/assistant", githubRoutes);
