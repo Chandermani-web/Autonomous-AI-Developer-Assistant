@@ -1,7 +1,7 @@
 import path from "node:path";
 
 export const FILESYSTEM_ROOT = path.resolve(
-    "C:/Users/himanshu/OneDrive/Desktop/Placement"
+    "C:/Users/himanshu/OneDrive/Desktop/Placement/Backend_Mern/postgres/"
 );
 
 // Only this directory can be modified by filesystem tools.
