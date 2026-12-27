@@ -22,7 +22,7 @@ const cellSchema = z.union([
     z.null()
 ]);
 
-// 1. Create Word document
+
 export const createDocument = tool(
     async ({ fileName, title, content }) => {
         try {
@@ -80,7 +80,6 @@ export const createDocument = tool(
     }
 );
 
-// 2. Create Excel workbook
 export const createSpreadsheet = tool(
     async ({ fileName, sheets }) => {
         try {
@@ -148,7 +147,6 @@ export const createSpreadsheet = tool(
     }
 );
 
-// 3. Create CSV file
 export const createCsv = tool(
     async ({ fileName, headers, rows }) => {
         try {
@@ -206,7 +204,6 @@ export const createCsv = tool(
     }
 );
 
-// 4. Create PDF
 export const createPdf = tool(
     async ({ fileName, title, content }) => {
         try {
