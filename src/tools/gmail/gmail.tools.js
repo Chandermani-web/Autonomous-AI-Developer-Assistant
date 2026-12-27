@@ -4,6 +4,7 @@ import { z } from "zod";
 import gmail from "./gmail.config.js";
 import { deleteQueue, sendQueue, sendQueueEvents } from "../../config/queue.config.js";
 import { resolveAttachments } from "../documents/attachments.js";
+import { buildMessage } from "./mime.js";
 
 export const searchEmails = tool(
   async ({ query, maxResults }) => {
@@ -65,23 +66,32 @@ export const listLabels = tool(
 
 export const createDraft = tool(
   async ({ to, subject, body }) => {
-    const message = [
-      `To: ${to}`,
-      `Subject: ${subject}`,
-      "Content-Type: text/plain; charset=utf-8",
-      "",
+    const message = buildMessage({
+      to,
+      subject,
       body,
-    ].join("\r\n");
+    });
+
     const encodedMessage = Buffer.from(message).toString("base64url");
+
     const { data } = await gmail.users.drafts.create({
       userId: "me",
-      requestBody: { message: { raw: encodedMessage } },
+      requestBody: {
+        message: {
+          raw: encodedMessage,
+        },
+      },
     });
-    return JSON.stringify({ success: true, draftId: data.id });
+
+    return JSON.stringify({
+      success: true,
+      draftId: data.id,
+    });
   },
   {
     name: "create_email_draft",
-    description: "Create a Gmail draft without sending it.",
+    description:
+      "Create a Gmail draft with properly formatted HTML or plain-text content.",
     schema: z.object({
       to: z.string().email(),
       subject: z.string(),
@@ -135,7 +145,7 @@ export const sendEmail = tool(
   {
     name: "send_email",
     description:
-      "Send an email, optionally with documents, after the user approves it. attachmentIds must be attachmentId values returned by a document tool: create documents first and wait for the result. Only say the email was sent if the result has sent: true.",
+      "Send an email after user approval. For job applications, internships, recruiter outreach, or requests to send the user's resume, ALWAYS attach the existing resume using attachmentIds: ['existing_resume']. Never generate a new resume unless the user explicitly requests creating or updating one. Other attachmentIds must be valid document attachment IDs. Only report success when sent is true.",
     schema: z.object({
       to: z.string().email(),
       subject: z.string().regex(/^[^\r\n]*$/),
